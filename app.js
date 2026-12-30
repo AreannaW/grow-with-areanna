@@ -157,8 +157,8 @@ function side(id){const p=Q[id];return page(p,id,p.n,p.line,['My role','Timeline
 let resume=false;
 function shopMusic(home){$('sound').hidden=!home;if(!home){if(SND.playing()){resume=true;SND.music(false)}}else if(resume){resume=false;SND.music(true)}}
 // ---------- contact ----------
-// Paste the form service address here (for example from Formspree) and the form sends straight to your inbox.
-const FORM_URL='';
+// Web3Forms sends the note to the inbox this key was made for. The key is meant to be public.
+const FORM_KEY='e083e7d0-df67-4f48-955a-59402ee939f1';
 function contactPage(){const vine=side=>`<span class="vine ${side}" aria-hidden="true"></span>`,
  field=(id,label,type,auto,ph)=>`<label for="c-${id}">${label}</label><input id="c-${id}" name="${id}" type="${type}" autocomplete="${auto}" placeholder="${ph}" required>`;
  return `<div class="about contact">${vine('l')}${vine('r')}
@@ -167,14 +167,19 @@ function contactPage(){const vine=side=>`<span class="vine ${side}" aria-hidden=
 <p class="hand">Leave me a note</p>
 <div class="pair"><div>${field('name','Your name','text','name','What should I call you?')}</div><div>${field('email','Your email','email','email','Where can I write back?')}</div></div>
 <label for="c-message">Your message</label><textarea id="c-message" name="message" rows="5" placeholder="Tell me about the role, the project or your favorite plant." required></textarea>
-<button class="send" type="submit">Send my note 🌱</button><p class="status" role="status"></p></form>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><button class="send" type="submit">Send my note 🌱</button><p class="status" role="status"></p></form>
 <section class="card elsewhere"><h2>Find me elsewhere</h2><div class="links"><a href="https://www.linkedin.com/in/areannawhittington" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:areannawhittington@gmail.com">Gmail</a><button class="go dl" type="button">Download résumé</button></div><p class="mail">areannawhittington@gmail.com</p><p class="note" aria-live="polite"></p></section>
 </div>`}
 function wireContact(m){wireLaptop(m);const f=m.querySelector('form'),st=f.querySelector('.status');
  f.onsubmit=async e=>{e.preventDefault();const bad=[...f.querySelectorAll('input,textarea')].find(x=>!x.value.trim()||!x.checkValidity());
   if(bad){bad.focus();st.textContent=bad.type=='email'&&bad.value?'That email looks a little off. Can you check it?':'Please fill in every box first.';return}
   const d=Object.fromEntries(new FormData(f));
-  if(FORM_URL){st.textContent='Sending…';try{const r=await fetch(FORM_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});if(!r.ok)throw 0;f.reset();st.textContent='Thank you! Your note is on its way.'}catch(x){st.textContent='That didn’t send. Please email areannawhittington@gmail.com.'}return}
+  // the Claude preview can't reach outside services, so it opens an email instead
+  if(FORM_KEY&&!window.claude){const btn=f.querySelector('.send');btn.disabled=true;st.textContent='Sending…';
+   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,access_key:FORM_KEY,subject:'Portfolio note from '+d.name,from_name:'Grow with Areanna'})});
+    if(!(await r.json()).success)throw 0;f.reset();st.textContent='Thank you! Your note is on its way.'}
+   catch(x){st.textContent='That didn’t send. Please email areannawhittington@gmail.com.'}
+   btn.disabled=false;return}
   location.href='mailto:areannawhittington@gmail.com?subject='+encodeURIComponent('A note from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+'\n'+d.email);
   st.textContent='Your email app should open with your note. If it doesn’t, write to areannawhittington@gmail.com.'}}
 function route(){const id=location.hash.slice(1);view=P[id]||Q[id]||PAGES[id]?id:'home';
