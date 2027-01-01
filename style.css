@@ -443,3 +443,83 @@ dialog.awards[open]{animation:awpop .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes awin{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:520px){.awards .v{width:30px}.awards .inside{padding-inline:32px}}
 @media (prefers-reduced-motion:reduce){dialog.awards[open],.awards li{animation:none}}
+
+.vid{margin:18px 0}.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1d1610;border-radius:14px}.vid figcaption{text-align:center;font-size:13px;opacity:.75;margin-top:6px}
+
+/* enlarged image: a solid close button that matches the shop */
+#zoomed button.go{margin-top:12px;padding:9px 34px;font-size:18px;cursor:pointer}
+/* taller logo box for the square Arey's Creations logo */
+.masthead .brand:has(img[alt^="Arey"]){height:300px}
+@media (max-width:760px){.masthead .brand:has(img[alt^="Arey"]){height:220px}}
+.vid video{aspect-ratio:auto}
+/* entrance: cover the whole window on computers */
+@media (orientation:landscape){#front{width:max(100vw,177.8vh);max-width:none;flex:none}}
+/* shop: keep every shelf inside a computer window, whatever its shape */
+@media (min-width:1000px){
+ #home:not([hidden]){display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--navh,68px));min-height:calc(100dvh - var(--navh,68px));background:linear-gradient(#2c1f14b3,#2c1f14b3),url(img/shop/inside.webp) center/cover}
+ #scroller{width:min(100%,calc((100vh - var(--navh,68px)) * 2.043));width:min(100%,calc((100dvh - var(--navh,68px)) * 2.043));margin:0 auto;height:auto;max-height:calc(100vh - var(--navh,68px));max-height:calc(100dvh - var(--navh,68px))}
+ #scene{margin-top:0;width:100%}
+}
+
+/* My work: the shop's green wall, cream cards and a wooden sign */
+main#main:has(>.workpage){background:repeating-linear-gradient(90deg,#0000 0 78px,#0000001f 78px 81px),linear-gradient(#5d7c62,#466250)}
+.workpage .pill{background:repeating-linear-gradient(3deg,#0000 0 7px,#0000001c 7px 9px),linear-gradient(#a96f3f,#87542e);border:3px solid #4f3022;color:#fff1c9;text-shadow:0 2px 0 #4f3022}
+.workpage .work article,.workpage .sides article{background:#fbf4e2;color:#2c2117;box-shadow:0 8px 0 #1f2f2466}
+.workpage .thumb{background:#fff;border:2px solid #e6d9b4}
+.workpage .skills span{background:#e7ecd6;color:#2f4a33;border-radius:99px;padding:2px 11px}
+.workpage .sides h3,.workpage .sides a{color:#2c2117}
+
+.masthead.night[style]{background:var(--head)}
+.masthead.night[style] .hero{background:var(--panel)}
+.masthead.night[style] .brand,.masthead.night[style] .brand.dk{background:none}
+.masthead.night[style] .wordmark{color:#fff8e9}
+/* folder tabs */
+.tabs{margin-top:22px}
+.tabs::before{content:'Pick a folder tab to explore ↓';display:block;margin-bottom:10px;font:700 15px Mali,cursive;color:var(--accent)}
+.tabs .chips{flex-wrap:nowrap;align-items:flex-end;gap:4px;padding:6px 14px 0}
+.tabs .chips button{position:relative;top:2px;border:2px solid var(--accent);border-bottom:0;border-radius:14px 22px 0 0;padding:9px 22px 11px;background:color-mix(in srgb,var(--accent) 24%,#fff);color:#2c2117;font:700 15px Mali,cursive;line-height:1.25;cursor:pointer;transition:padding .15s,background .15s}
+.tabs .chips button:hover,.tabs .chips button:focus-visible{padding-top:14px;background:color-mix(in srgb,var(--accent) 36%,#fff)}
+.tabs .chips button[aria-pressed=true]{z-index:1;padding-block:15px 13px;background:color-mix(in srgb,var(--accent) 9%,#fff);color:var(--accent)}
+.tabs .panel{border:2px solid var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,#fff);padding:6px 18px;box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 22%,transparent);animation:sheet .25s ease-out}
+@keyframes sheet{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:560px){.tabs .chips{padding-inline:8px}.tabs .chips button{flex:1 1 auto;min-width:0;padding-inline:4px;font-size:12px}.tabs .panel{padding:4px 10px}}
+@media (prefers-reduced-motion:reduce){.tabs .panel{animation:none}.tabs .chips button{transition:none}}
+@media (max-width:560px){.tabs .chips button{overflow-wrap:normal;word-break:keep-all;hyphens:none;letter-spacing:-.2px}.tabs .chips{gap:2px;padding-inline:4px}}
+
+/* featured articles + achievements folders */
+.honor-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;text-align:left}
+.honor-list li{display:flex;align-items:center;gap:12px;background:#fffaf0;color:#552a10;border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 #552a1030}
+.honor-list li b{display:block;font:700 16px/1.3 Mali,cursive}.honor-list li em{display:block;font-style:normal;font-size:13px;font-weight:600;color:#8a4527}
+.honor-list .medal{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e5a93a);border:2px dashed #8a5a1a;font:700 13px Mali,cursive;color:#4a2c08}
+.honor-list.press li{padding:0}.honor-list.press a{display:block;width:100%;padding:11px 14px;border-radius:18px;color:inherit;text-decoration:none}
+.honor-list.press a span{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;text-decoration:underline}
+.honor-list.press a:hover,.honor-list.press a:focus-visible{background:#ffefb8}
+.honor-card .tabs{--accent:#8a4527;margin-top:0}
+.honors .chips button{flex:0 1 auto}
+.awards .honors{--accent:#8a4527;margin-top:0;text-align:left}.awards .honors::before{text-align:center}
+.awards .honors .panel{padding:0 10px}.awards .honors .chips{padding-inline:6px}.awards .honors .chips button{padding-inline:12px;font-size:13px}
+.tag.wall{rotate:0deg}.tag.wall::before,.tag.wall::after{display:none}
+
+/* featured article carousel */
+.carousel{margin:12px 0}
+.carousel .track{position:relative;display:flex;gap:14px;overflow-x:auto;list-style:none;margin:0;padding:4px 2px 10px;scrollbar-width:none;text-align:left}
+.carousel .track::-webkit-scrollbar{display:none}
+.carousel li{flex:0 0 calc((100% - 28px)/3);display:flex}
+.awards .carousel li{flex-basis:100%}
+@media (max-width:900px){.carousel li{flex-basis:calc((100% - 14px)/2)}}
+@media (max-width:600px){.carousel li{flex-basis:100%}}
+.carousel a{display:flex;flex-direction:column;gap:6px;width:100%;padding:10px 10px 12px;background:#fffaf0;color:#552a10;border-radius:18px;box-shadow:0 4px 0 #552a1030;text-decoration:none;transition:translate .15s}
+.carousel a:hover,.carousel a:focus-visible{translate:0 -3px;background:#ffefb8}
+.carousel .pic{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#efe6fa}
+.carousel .pic img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.carousel .pic.dk{background:#1b1a2b}.carousel .pic.lt{background:#f1f4fb}
+.carousel em{font-style:normal;font-size:12px;font-weight:600;color:#8a4527}
+.carousel b{font:700 15px/1.3 Mali,cursive;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.carousel .read{margin-top:auto;font-size:13px;font-weight:700;text-decoration:underline}
+.carousel .turn{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;color:#552a10;font-size:14px}
+.carousel .turn button{width:40px;height:40px;border-radius:50%;border:2px solid #552a10;background:#fffaf0;color:#552a10;font:700 24px/1 Mali,cursive;cursor:pointer}
+.carousel .turn button:hover,.carousel .turn button:focus-visible{background:#ffe08a}
+@media (prefers-reduced-motion:reduce){.carousel a{transition:none}}
+.honor-card,.honors,.honors .panel,.carousel,.carousel .track,.carousel li,.carousel a{min-width:0;box-sizing:border-box}.about .honor-card{width:100%;max-width:100%;overflow:hidden;contain:inline-size}
+.carousel .pic.photo img{object-fit:cover;padding:0;object-position:50% 30%}
+.carousel .turn .play{width:auto;min-width:96px;border-radius:30px;padding:0 14px;font-size:14px}
