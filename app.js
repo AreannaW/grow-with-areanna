@@ -17,7 +17,7 @@ function openAwards(){const leaf=(x,y,r)=>`<path d="M0 0C6-9 18-9 24 0C18 9 6 9 
  side=()=>`<svg class="vn" viewBox="0 0 60 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M30 0C55 60 8 110 30 175S50 300 28 420S8 560 32 640S40 720 30 760" fill="none" stroke="#4f7a3a" stroke-width="3.5"/>${[[38,30,-20],[30,80,160],[22,120,200],[32,175,10],[40,225,-30],[36,285,150],[30,345,20],[30,395,190],[22,455,-20],[20,520,185],[24,580,10],[34,650,150],[36,710,-30]].map(a=>leaf(...a)).join('')}${bloom(20,52,'#ffc0d2')}${bloom(42,150,'#fff4ec')}${bloom(24,255,'#f590b4')}${bloom(40,370,'#ffc0d2')}${bloom(18,490,'#fff4ec')}${bloom(30,615,'#f590b4')}${bloom(38,735,'#ffc0d2')}</svg>`;
  pop.className='awards';
  pop.innerHTML=`<span class="v l">${side()}</span><span class="v r">${side()}</span><div class="inside"><svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14c0 10-6 17-14 17s-14-7-14-17Z" fill="#f2c04a" stroke="#8a5a1a" stroke-width="2.5"/><path d="M18 13H9c0 10 4 14 11 14M46 13h9c0 10-4 14-11 14M32 39v10M22 56h20l-3-7H25Z" fill="none" stroke="#8a5a1a" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 14l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z" fill="#fff6d0"/></svg>
- <h2>Achievements</h2><p class="sub">Things I’ve grown that got noticed</p>${honors()}<div class="row"><button class="alt" type="button">Back to the shop</button></div></div>`;
+ <h2>Awards</h2><p class="sub">Things I’ve grown that got noticed</p>${honors()}<div class="row"><button class="alt" type="button">Back to the shop</button></div></div>`;
  wireTabs(pop);pop.querySelector('.alt').onclick=()=>pop.close();pop.showModal();pop.scrollTop=0}
 const card=$('card');
 function overview(id){const p=P[id]||Q[id];return `${p.hero?`<div class="thumb${p.hero[2]?' dk':''}"><img src="${p.hero[0]}" alt=""></div>`:''}<h3>${p.n}</h3><p><b>${p.facts[0]}</b> · ${p.facts[P[id]?2:1]}</p><p>${P[id]?W[id][0]:p.line}</p>`}
@@ -44,8 +44,8 @@ const me=obj('me-work',388,180,96,103,'Areanna. Open About me',go('about'));me.i
 // hair sits on separate layers so it can move in the breeze
 me.firstChild.className='body';['puffl','puffr'].forEach(n=>me.insertAdjacentHTML('afterbegin',`<img class="${n}" src="img/shop/me-${n}.webp" alt="">`));me.insertAdjacentHTML('beforeend','<img class="curl" src="img/shop/me-curl.webp" alt="">');
 obj('counter',394,240,166,80);obj('laptop',390,175,53,30,'My laptop: turn it around to see my résumé',openLaptop);obj('phone',335,178,36,30,'Phone: contact me',go('contact'));
-obj('desk',447,177,36,43);obj('painting',276,129,48,79,'Painting: see my achievements',openAwards);
-tag(335,186,'Contact');tag(276,130,'Achievements').classList.add('wall');obj('monstera',276.2,235.3,69.7,69.9);
+obj('desk',447,177,36,43);obj('painting',276,129,48,79,'Painting: see my awards',openAwards);
+tag(335,186,'Contact');tag(276,130,'Awards').classList.add('wall');obj('monstera',276.2,235.3,69.7,69.9);
 const sticker=document.createElement('span');sticker.id='sticker';sticker.textContent='Résumé';sticker.style.left=390/4.8+'%';sticker.style.top=160/2.7+'%';scene.append(sticker);
 const say=document.createElement('a');say.id='say';say.href='#about';say.innerHTML='Say hi!<small>About me</small>';say.style.left=388/4.8+'%';say.style.top=80/2.7+'%';scene.append(say);
 ['work','blink','wave1','wave2'].forEach(n=>{new Image().src=`img/shop/me-${n}.webp`});
@@ -56,7 +56,7 @@ setInterval(()=>{if(waving&&!still)pose(++f%2?'wave2':'wave1')},320);
 setInterval(()=>{if(!waving&&!still){pose('blink');setTimeout(()=>{if(!waving)pose('work')},1300)}},6000);
 // ---------- entrance ----------
 let timers=[];
-function hello(){if(view!='home'||pop.open)return;pop.className='hello';pop.innerHTML=`<img src="img/portrait.png" alt="Areanna Whittington"><h2>Hi, I’m Areanna</h2><p class="role">Product designer and startup co-founder</p><p>Welcome to my little corner of the internet. Every plant has a story, and every story represents something I’ve helped grow.</p><div class="row"><button class="go" type="button" autofocus>Look around</button></div>`;pop.querySelector('button').onclick=()=>pop.close();pop.showModal()}
+function hello(){if(view!='home'||pop.open)return;pop.className='hello';pop.innerHTML=`<img src="img/portrait-about.webp" alt="Areanna Whittington"><h2>Hi, I’m Areanna</h2><p class="role">Product designer and startup co-founder</p><p>Welcome to my little corner of the internet. Every plant has a story, and every story represents something I’ve helped grow.</p><div class="row"><button class="go" type="button" autofocus>Look around</button></div>`;pop.querySelector('button').onclick=()=>pop.close();pop.showModal()}
 function leave(){timers.forEach(clearTimeout);SND.inside();$('intro').hidden=true;$('intro').className='';store.set('entered','1');hello()}
 function enter(){if(still)return;timers.forEach(clearTimeout);const i=$('intro');i.className='';i.hidden=false;$('doorbtns').hidden=false;$('come').focus()}
 function comeIn(){const i=$('intro');$('doorbtns').hidden=true;SND.quiet();SND.arrive();timers=[setTimeout(()=>{i.classList.add('open');SND.door()},1400),setTimeout(()=>i.classList.add('in'),2300),setTimeout(leave,3600)]}
@@ -141,7 +141,7 @@ function aboutPage(){return `<div class="about"><div class="vine l" aria-hidden=
 <section class="card player"><button class="record" type="button" aria-label="Play or pause the shop music"><span class="disc"><i>A</i></span><span class="arm"></span></button>
 <div><h3>On repeat</h3><p class="artists">Doechii &amp; ChloTheGod</p><p>My favorite artists right now.</p><button class="go" id="spin" type="button">Play the shop lofi</button></div></section>
 </div>
-<h2 class="ff">Featured &amp; achievements</h2>
+<h2 class="ff">Featured &amp; awards</h2>
 <section class="card honor-card">${honors()}</section></div>`}
 let lift=50;
 function grabbable(el,m){let x=0,y=0,sx,sy,moved;const set=()=>el.style.translate=x+'px '+y+'px';
